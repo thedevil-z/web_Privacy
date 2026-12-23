@@ -44,9 +44,7 @@
     .meta dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:4px 12px}
     .meta dt{color:var(--ink);font-weight:600}
     .meta dd{margin:0}
-    .placeholder{color:var(--primary);font-weight:600}
     footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--sub);font-size:13px}
-    .note{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:10px 14px;font-size:13px;color:#7c2d12;margin:16px 0}
     @media (max-width:480px){
       .wrap{padding:32px 16px 60px}
       header h1{font-size:22px}
@@ -59,7 +57,7 @@
   <div class="wrap">
     <header>
       <h1>FlagFlip 隐私政策<span class="en">Privacy Policy</span></h1>
-      <p class="sub">本地优先 · 无云 · 无账号 · 无 INTERNET 权限 · 不收集不上传不共享任何个人数据</p>
+      <p class="sub">本地优先 · 无云 · 无账号 · 不收集不上传不共享任何个人数据</p>
       <nav class="tabs" role="tablist" aria-label="语言 / Language">
         <button id="tab-zh" role="tab" aria-selected="true" aria-controls="panel-zh" lang="zh-CN">中文</button>
         <button id="tab-en" role="tab" aria-selected="false" aria-controls="panel-en" lang="en">English</button>
@@ -70,107 +68,100 @@
     <section id="panel-zh" class="panel active" role="tabpanel" aria-labelledby="tab-zh" lang="zh-CN">
       <div class="meta">
         <dl>
-          <dt>生效日期</dt><dd>2026-11-19</dd>
-          <dt>主体</dt><dd>FlagFlip（个人开发者，GitHub：thedevil-z）</dd>
-          <dt>联系方式</dt><dd>2369136499@qq.com</dd>
+          <dt>生效日期</dt><dd>2026-12-23</dd>
+          <dt>主体</dt><dd>Chongzhe Zhang（个人开发者）</dd>
+          <dt>电话</dt><dd>+86 13435458219</dd>
+          <dt>地址</dt><dd>辽宁省抚顺市东洲区茨沟街40-1号楼</dd>
+          <dt>邮箱</dt><dd>2369136499@qq.com</dd>
         </dl>
       </div>
 
       <h2>一、总则</h2>
-      <p>FlagFlip 是一款<strong>本地优先、无云、无账号</strong>的个人承诺工具。本产品在你授权后<strong>仅在设备本地存储</strong>使用数据，<strong>不收集、不上传、不共享</strong>任何个人信息，亦无第三方 SDK 数据回传。</p>
+      <p>FlagFlip 是一款<strong>本地优先、无云、无账号</strong>的个人承诺工具。本产品在你授权后<strong>仅在设备本地存储</strong>使用数据，<strong>不收集、不上传、不共享</strong>任何个人信息，亦无第三方 SDK 数据回传。App 不连接开发者服务器。</p>
 
       <h2>二、我们不收集什么</h2>
       <ul>
-        <li>不采集设备标识（IMEI / Android ID / 广告 ID）用于追踪；</li>
+        <li>不采集设备标识或广告标识用于追踪；</li>
         <li>不采集通讯录、位置、相机、麦克风等与功能无关的数据；</li>
         <li>不引入任何第三方统计 / 广告 / 推送 SDK；</li>
         <li>不进行任何形式的用户画像、个性化推荐或商业化数据再利用。</li>
       </ul>
 
       <h2>三、本地数据范围（最小必要）</h2>
-      <p>以下数据仅存于你的设备应用私有目录（Room + DataStore），不离开设备：</p>
+      <p>以下数据仅存于这台设备上的 App 本地存储，不离开设备：</p>
       <table>
         <thead><tr><th>数据</th><th>用途</th><th>删除方式</th></tr></thead>
         <tbody>
           <tr><td>你立的 flag（标题、到期日、分类、备注、状态、验收记录）</td><td>承诺闭环</td><td>App 内逐项删除</td></tr>
+          <tr><td>打卡挑战与打卡记录</td><td>跟进进行中的承诺</td><td>随对应 flag 删除；卸载即清</td></tr>
           <tr><td>自动里程碑记录</td><td>轻激励展示</td><td>随 flag 删除；卸载即清</td></tr>
           <tr><td>本地验收率 / 统计</td><td>回顾个人兑现度</td><td>同上</td></tr>
-          <tr><td>Pro 偏好（是否已解锁）</td><td>解锁本地功能</td><td>卸载即清</td></tr>
         </tbody>
       </table>
-      <p><strong>卡片与相册</strong>：验收后生成的卡片 PNG 与你主动"存入相册"的副本，仅在<strong>你明确点击分享 / 存相册</strong>时写入系统相册（MediaStore）或被分享对象接收；<strong>我们不替你上传</strong>。</p>
+      <p><strong>卡片与相册</strong>：验收后生成的结果卡，仅在<strong>你明确点击保存到相册或分享</strong>时写入系统相册，或交给你选定的分享对象。<strong>我们不替你上传</strong>，也不读取相册里的其他照片。</p>
 
-      <h2>四、本地通知与唤醒（不涉及个人信息）</h2>
-      <p>为按你设定的到期日提醒你验收，App 使用以下系统能力：</p>
-      <ul>
-        <li><code>POST_NOTIFICATIONS</code>：到期当天推送本地通知（Android 13+ 需你授权；拒绝则无提醒但不影响使用）。</li>
-        <li><code>SCHEDULE_EXACT_ALARM</code>：到期当天 00:00 精确定时（拿不到时自动降级为模糊闹钟，仍可用）。</li>
-        <li><code>RECEIVE_BOOT_COMPLETED</code>：设备开机后恢复你未验收 flag 的提醒。</li>
-      </ul>
-      <p>这些权限<strong>仅用于本地提醒，不收集、不上传任何数据</strong>。</p>
+      <h2>四、本地通知（不涉及个人信息）</h2>
+      <p>为按你设定的到期日提醒你验收，App 会请求发送本地通知。你可以允许或拒绝；拒绝后没有到期提醒，但不影响立 flag、验收和查看结果卡。这些通知只在这台设备上发出，<strong>不收集、不上传任何数据</strong>。</p>
 
-      <h2>五、无 INTERNET 权限</h2>
-      <p>本应用<strong>未申请 <code>INTERNET</code> 权限</strong>：除你主动"分享卡片"（走系统分享器，由你选定的接收方处理）与"存入系统相册"（MediaStore）之外，App 与外界无任何数据通路。</p>
+      <h2>五、数据如何离开设备</h2>
+      <p>App 不连接开发者服务器。内容离开这台设备，只发生在你主动操作时：用系统分享面板发出结果卡，或把结果卡保存到相册。付款由 Apple 处理，开发者拿不到银行卡号。</p>
 
       <h2>六、未成年人</h2>
       <p>本产品面向一般公众，功能为个人承诺管理，<strong>不含</strong>未成年人专属功能；亦<strong>不</strong>主动收集任何个人信息（含未成年人）。</p>
 
       <h2>七、修改与联系</h2>
       <p>本政策可能随版本更新；如调整本地数据范围或出站路径，将在此页更新并公示。</p>
-      <p><strong>联系</strong>：2369136499@qq.com</p>
+      <p><strong>联系</strong>：Chongzhe Zhang，电话 +86 13435458219，地址 辽宁省抚顺市东洲区茨沟街40-1号楼，邮箱 2369136499@qq.com</p>
     </section>
 
     <!-- English -->
     <section id="panel-en" class="panel" role="tabpanel" aria-labelledby="tab-en" lang="en">
       <div class="meta">
         <dl>
-          <dt>Effective date</dt><dd>2026-11-19</dd>
-          <dt>Controller</dt><dd>FlagFlip (individual developer, GitHub: thedevil-z)</dd>
-          <dt>Contact</dt><dd>2369136499@qq.com</dd>
+          <dt>Effective date</dt><dd>2026-12-23</dd>
+          <dt>Controller</dt><dd>Chongzhe Zhang (individual developer)</dd>
+          <dt>Phone</dt><dd>+86 13435458219</dd>
+          <dt>Address</dt><dd>Building 40-1, Cigou Street, Dongzhou District, Fushun, Liaoning, China</dd>
+          <dt>Email</dt><dd>2369136499@qq.com</dd>
         </dl>
       </div>
 
       <h2>1. In one line</h2>
-      <p>FlagFlip is a <strong>local-first, no-cloud, no-account</strong> commitment tool. After you grant permissions, <strong>all data stays on your device</strong>. We <strong>do not collect, upload, or share any personal data</strong>, and we ship <strong>no third-party analytics or ad SDKs</strong>.</p>
+      <p>FlagFlip is a <strong>local-first, no-cloud, no-account</strong> commitment tool. After you grant permissions, <strong>all data stays on your device</strong>. We <strong>do not collect, upload, or share any personal data</strong>, and we ship <strong>no third-party analytics or ad SDKs</strong>. The app does not connect to a developer server.</p>
 
       <h2>2. What we do not collect</h2>
       <ul>
-        <li>No device identifiers (IMEI / Android ID / ad ID) for tracking;</li>
+        <li>No device identifiers or advertising identifiers for tracking;</li>
         <li>No contacts, location, camera, or microphone data;</li>
         <li>No third-party analytics, ads, or push SDKs;</li>
         <li>No profiling, recommendation, or commercial reuse of your data.</li>
       </ul>
 
       <h2>3. Local data we store (minimal)</h2>
-      <p>The following data stays in your device's private app storage (Room + DataStore) and never leaves the device:</p>
+      <p>The following data stays in the app’s local storage on this device and never leaves the device:</p>
       <table>
         <thead><tr><th>Data</th><th>Purpose</th><th>How to delete</th></tr></thead>
         <tbody>
           <tr><td>Flags you create (title, due date, category, notes, status, settlement)</td><td>Commitment loop</td><td>In-app, per flag</td></tr>
+          <tr><td>Check-in challenges and check-in records</td><td>Follow an in-progress flag</td><td>With the related flag; on uninstall</td></tr>
           <tr><td>Auto-milestone records</td><td>Light incentives</td><td>With flags; on uninstall</td></tr>
           <tr><td>Local acceptance-rate stats</td><td>Personal follow-through review</td><td>Same</td></tr>
-          <tr><td>Pro unlock preference</td><td>Unlock local features</td><td>On uninstall</td></tr>
         </tbody>
       </table>
-      <p><strong>Cards &amp; album</strong>: Card PNGs and any "Save to album" copies only leave the app when <strong>you</strong> explicitly share or save. We do not upload on your behalf.</p>
+      <p><strong>Cards and Photos</strong>: A result card is written to Photos, or handed to a share destination you choose, only when <strong>you</strong> tap save or share. We do not upload it, and we do not read other photos in your library.</p>
 
-      <h2>4. Local notifications &amp; wake-up (no personal data)</h2>
-      <ul>
-        <li><code>POST_NOTIFICATIONS</code>: due-day local notification (Android 13+ requires your consent; denial disables reminders only).</li>
-        <li><code>SCHEDULE_EXACT_ALARM</code>: pin the 00:00 reminder on due day (auto-falls-back to fuzzy alarm if denied).</li>
-        <li><code>RECEIVE_BOOT_COMPLETED</code>: restore pending reminders after reboot.</li>
-      </ul>
-      <p>These powers <strong>only schedule local reminders; they do not collect or transmit data</strong>.</p>
+      <h2>4. Local notifications (no personal data)</h2>
+      <p>To remind you on the due date, the app asks to send local notifications. You may allow or deny this. If you deny it, there is no due-date reminder, and you can still create, settle, and view cards. These notifications stay on this device and <strong>do not collect or transmit data</strong>.</p>
 
-      <h2>5. No INTERNET permission</h2>
-      <p>The app <strong>does not request <code>INTERNET</code> permission</strong>. The only ways data can leave the device are <strong>you</strong> sharing a card via the system share sheet, or <strong>you</strong> saving it to your photo album via MediaStore.</p>
+      <h2>5. How data can leave the device</h2>
+      <p>The app does not connect to a developer server. Content leaves this device only when you choose to share a card with the system share sheet, or save a card to Photos. Payment is handled by Apple. The developer does not receive your card number.</p>
 
       <h2>6. Minors</h2>
       <p>FlagFlip is a general-audience personal-commitment tool. It contains no minor-only features and does not knowingly collect any personal data from minors.</p>
 
-      <h2>7. Changes &amp; contact</h2>
+      <h2>7. Changes and contact</h2>
       <p>We may update this policy as the app evolves. Any change to what we store locally or to outbound paths will be posted here.</p>
-      <p><strong>Contact</strong>: 2369136499@qq.com</p>
+      <p><strong>Contact</strong>: Chongzhe Zhang, phone +86 13435458219, address Building 40-1, Cigou Street, Dongzhou District, Fushun, Liaoning, China, email 2369136499@qq.com</p>
     </section>
 
     <footer>
